@@ -255,6 +255,114 @@
       background: rgba(34, 26, 14, 0.72);
     }
 
+    .hud-top-center {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .level-badge {
+      padding: 4px 11px;
+      border-radius: 3px;
+      background: rgba(11, 14, 20, 0.56);
+      border: 1px solid rgba(212, 168, 90, 0.30);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-bright);
+      white-space: nowrap;
+    }
+
+    .level-title-hud {
+      padding: 2px 9px;
+      border-radius: 3px;
+      background: rgba(8, 11, 18, 0.58);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 12px;
+      color: rgba(242, 235, 224, 0.90);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+
+    .title-level-drawer {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(10, 13, 20, 0.86);
+      border: 1px solid rgba(212, 168, 90, 0.28);
+      border-radius: 4px;
+      display: none;
+      max-width: 310px;
+    }
+
+    .title-level-drawer.open {
+      display: block;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .level-btn {
+      appearance: none;
+      min-width: 42px;
+      height: 36px;
+      padding: 0 6px;
+      border-radius: 3px;
+      border: 1px solid rgba(232, 224, 210, 0.22);
+      background: rgba(20, 24, 34, 0.72);
+      color: var(--ink-cream);
+      font-family: var(--serif);
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .level-btn:hover,
+    .level-btn:focus-visible {
+      background: rgba(212, 168, 90, 0.26);
+      border-color: rgba(212, 168, 90, 0.72);
+      color: var(--brass-bright);
+      outline: none;
+    }
+
+    .level-btn.current {
+      background: rgba(212, 168, 90, 0.88);
+      border-color: var(--brass-bright);
+      color: #100d09;
+      font-weight: 600;
+    }
+
+    .level-btn.cleared:not(.current) {
+      border-color: rgba(212, 168, 90, 0.48);
+      color: var(--brass-bright);
+    }
+
+    .pause-levels-wrap {
+      margin: 16px 0 4px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(232, 224, 210, 0.12);
+    }
+
+    .pause-levels-label {
+      margin: 0 0 8px;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(232, 224, 210, 0.56);
+    }
+
     .hud-top-right {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
@@ -593,6 +701,43 @@
         left: max(14px, env(safe-area-inset-left));
         bottom: max(14px, env(safe-area-inset-bottom));
       }
+      .modal-backdrop {
+        padding: 10px;
+      }
+      .modal-card {
+        width: min(460px, 94vw);
+        padding: 14px 20px;
+        max-height: calc(100vh - 20px);
+        overflow-y: auto;
+      }
+      .modal-title {
+        font-size: 24px;
+      }
+      .modal-sub {
+        margin-top: 4px;
+        font-size: 13px;
+      }
+      .pause-levels-wrap {
+        margin: 10px 0 4px;
+        padding-top: 10px;
+      }
+      .level-btn {
+        height: 30px;
+        font-size: 12px;
+      }
+      .modal-actions {
+        margin-top: 12px;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .modal-actions .btn-primary,
+      .modal-actions .btn-secondary {
+        padding: 8px 16px;
+        min-height: 36px;
+        font-size: 11px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -630,9 +775,13 @@
         <text x="5" y="64" fill="rgba(138,180,248,0.22)" font-family="Iowan Old Style, Palatino Linotype, Georgia, serif" font-size="68" letter-spacing="13">PARALLAX</text>
         <text x="2" y="68" fill="#f2ebe0" font-family="Iowan Old Style, Palatino Linotype, Georgia, serif" font-size="68" letter-spacing="13">PARALLAX</text>
       </svg>
-      <p class="title-room-label">The Study</p>
+      <p class="title-room-label">The Study · Ten Rooms</p>
       <div class="title-actions title-interactive">
         <button id="btn-play" type="button" class="btn-primary" data-start="true">Play</button>
+        <button id="btn-levels-toggle" type="button" class="btn-secondary">Levels</button>
+      </div>
+      <div id="title-level-drawer" class="title-level-drawer title-interactive" aria-label="Choose Level">
+        <div id="title-level-grid" class="level-grid"></div>
       </div>
     </div>
     <p class="title-hint">WASD or left thumb to move · Drag to look · Tap or click to interact</p>
@@ -650,6 +799,11 @@
         </svg>
         <span id="key-slot-text">Key</span>
       </div>
+    </div>
+
+    <div class="hud-top-center" aria-live="polite">
+      <div id="level-badge" class="level-badge">Level 1 / 10</div>
+      <div id="level-title-hud" class="level-title-hud">I. The Threshold</div>
     </div>
 
     <div class="hud-top-right">
@@ -701,9 +855,13 @@
     <div class="modal-card">
       <h2 id="pause-title" class="modal-title">Paused</h2>
       <p class="modal-sub">The furniture is waiting politely.</p>
+      <div class="pause-levels-wrap">
+        <p class="pause-levels-label">Jump to Level</p>
+        <div id="pause-level-grid" class="level-grid"></div>
+      </div>
       <div class="modal-actions">
         <button id="btn-resume" type="button" class="btn-primary">Resume</button>
-        <button id="btn-restart-pause" type="button" class="btn-secondary">Restart</button>
+        <button id="btn-restart-pause" type="button" class="btn-secondary">Restart Level</button>
         <button id="btn-title" type="button" class="btn-secondary">Title</button>
       </div>
     </div>
@@ -775,8 +933,9 @@
     if (isTouchDevice) document.body.classList.add('is-touch');
 
     // ------------------------------------------------------------------
-    // 2. Constants & Pure Puzzle State Machine (synced with src/game/rules.ts)
+    // 2. Constants & 10-Level Pure State Machine (synced with src/game/rules.ts)
     // ------------------------------------------------------------------
+    const STORAGE_MAX_LEVEL = 'parallax_max_level_v1';
     const ROOM = {
       width: 6.4,
       depth: 7.0,
@@ -787,6 +946,7 @@
       maxZ: 2.95,
       phaseRadius: 2.05,
       updraftRadius: 0.62,
+      plateRadius: 0.56,
       deskCenterX: -1.90,
       deskCenterZ: -0.98,
       deskTopY: 0.79,
@@ -812,35 +972,199 @@
       playerSpawn: { x: -0.05, y: 1.62, z: 2.38, yaw: 0.02, pitch: -0.07 },
     };
 
-    function createInitialState() {
+    const LEVELS = [
+      {
+        id: 1, title: 'I. The Threshold',
+        intro: 'The Study. One glowing lamp, one stubborn bookshelf, one key hiding in plain sight.',
+        lampOn: true, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: -0.35, z: 0.35 }, chairYaw: -0.35,
+        spherePos: null,
+        hasShelf: true, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.98 },
+        hasCage: false, hasLid: false, hasPartition: false, partitionBox: null,
+        plateLid: null, plateDoor: null,
+        hintPos: { x: 1.35, z: -1.95 }, hintKind: 'lamp', hintLabel: 'Place Lamp Here',
+        moodBgWarm: 0x18141c, moodBgCool: 0x0f1a2d, moodMoon: 0x9ec4ff,
+      },
+      {
+        id: 2, title: 'II. The Lift',
+        intro: 'An open brass cage on the floor. And a chair with unusually buoyant upholstery.',
+        lampOn: true, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: 0.25, z: -0.55 }, chairYaw: -0.45,
+        spherePos: { x: 0.25, y: 1.08, z: -0.55 },
+        hasShelf: false, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.45 },
+        hasCage: true, hasLid: false, hasPartition: false, partitionBox: null,
+        plateLid: null, plateDoor: null,
+        hintPos: { x: 1.35, z: -2.45 }, hintKind: 'chair', hintLabel: 'Place Chair Here',
+        moodBgWarm: 0x1a151c, moodBgCool: 0x101c30, moodMoon: 0x9ec4ff,
+      },
+      {
+        id: 3, title: 'III. First Synthesis',
+        intro: 'Both habits in one room now. Try not to confuse the furniture.',
+        lampOn: true, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: 0.25, z: -0.65 }, chairYaw: -0.45,
+        spherePos: { x: 0.25, y: 1.08, z: -0.65 },
+        hasShelf: true, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.98 },
+        hasCage: true, hasLid: false, hasPartition: false, partitionBox: null,
+        plateLid: null, plateDoor: null,
+        hintPos: null, hintKind: null, hintLabel: '',
+        moodBgWarm: 0x19131b, moodBgCool: 0x0e192b, moodMoon: 0x94baff,
+      },
+      {
+        id: 4, title: 'IV. Cold Moonlight',
+        intro: 'Someone left the lamp off. Everything is awfully solid in the dark.',
+        lampOn: false, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: -0.35, z: 0.95 }, chairYaw: 0.4,
+        spherePos: { x: -0.35, y: 1.08, z: 0.95 },
+        hasShelf: true, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.98 },
+        hasCage: true, hasLid: false, hasPartition: false, partitionBox: null,
+        plateLid: null, plateDoor: null,
+        hintPos: null, hintKind: null, hintLabel: '',
+        moodBgWarm: 0x18151d, moodBgCool: 0x0b1526, moodMoon: 0x8bb6ff,
+      },
+      {
+        id: 5, title: 'V. Counterweight',
+        intro: 'A sunken brass plate wired straight to the exit. Weight seems to matter again.',
+        lampOn: true, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: 0.25, z: 0.55 }, chairYaw: -0.3,
+        spherePos: { x: 0.25, y: 1.08, z: 0.55 },
+        hasShelf: true, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.98 },
+        hasCage: false, hasLid: false, hasPartition: false, partitionBox: null,
+        plateLid: null, plateDoor: { x: 2.05, z: 0.85 },
+        hintPos: { x: 2.05, z: 0.85 }, hintKind: 'plate', hintLabel: 'Weigh Down Plate',
+        moodBgWarm: 0x1d1616, moodBgCool: 0x101829, moodMoon: 0xa6c6ff,
+      },
+      {
+        id: 6, title: 'VI. Two Places',
+        intro: 'The key wants a lift. The door wants a weight. You have just enough furniture.',
+        lampOn: true, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: -0.25, z: 1.05 }, chairYaw: 0.25,
+        spherePos: { x: -0.25, y: 1.08, z: 1.05 },
+        hasShelf: true, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.98 },
+        hasCage: true, hasLid: false, hasPartition: false, partitionBox: null,
+        plateLid: null, plateDoor: { x: 2.0, z: 1.15 },
+        hintPos: null, hintKind: null, hintLabel: '',
+        moodBgWarm: 0x1b1514, moodBgCool: 0x0f1a29, moodMoon: 0x99bcff,
+      },
+      {
+        id: 7, title: 'VII. The Hooded Key',
+        intro: 'A brass lid bolted down over the cage. Look where its floor wire leads.',
+        lampOn: true, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: 0.15, z: 0.65 }, chairYaw: -0.45,
+        spherePos: { x: 0.15, y: 1.08, z: 0.65 },
+        hasShelf: true, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.98 },
+        hasCage: true, hasLid: true, hasPartition: false, partitionBox: null,
+        plateLid: { x: -0.85, z: -1.95 }, plateDoor: null,
+        hintPos: null, hintKind: null, hintLabel: '',
+        moodBgWarm: 0x1a141c, moodBgCool: 0x0c1627, moodMoon: 0x8db2f8,
+      },
+      {
+        id: 8, title: 'VIII. Distant Wings',
+        intro: 'Two brass plates, one restless lamp, and zero sympathy from the floorboards.',
+        lampOn: false, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: -0.15, z: 1.45 }, chairYaw: 0.1,
+        spherePos: { x: -0.15, y: 1.08, z: 1.45 },
+        hasShelf: true, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.98 },
+        hasCage: true, hasLid: true, hasPartition: false, partitionBox: null,
+        plateLid: { x: -0.9, z: -2.05 }, plateDoor: { x: 2.05, z: 1.1 },
+        hintPos: null, hintKind: null, hintLabel: '',
+        moodBgWarm: 0x1b141a, moodBgCool: 0x0a1322, moodMoon: 0x82aaf2,
+      },
+      {
+        id: 9, title: 'IX. The Partition',
+        intro: 'A mahogany screen stands between you and your seat. Thankfully, wood has weak opinions.',
+        lampOn: false, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: -1.85, z: 1.65 }, chairYaw: 0.9,
+        spherePos: { x: -1.85, y: 1.08, z: 1.65 },
+        hasShelf: true, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.98 },
+        hasCage: true, hasLid: true, hasPartition: true,
+        partitionBox: { minX: -1.15, maxX: -0.78, minZ: 0.65, maxZ: 2.75 },
+        plateLid: { x: 0.45, z: -1.85 }, plateDoor: null,
+        hintPos: null, hintKind: null, hintLabel: '',
+        moodBgWarm: 0x1a1414, moodBgCool: 0x0d1523, moodMoon: 0x90b4f5,
+      },
+      {
+        id: 10, title: 'X. The Grand Study',
+        intro: 'Everything the room learned, waiting in one final arrangement.',
+        lampOn: false, lampPos: { x: -1.52, y: 0.79, z: -1.04 },
+        chairPos: { x: 0.25, z: 1.55 }, chairYaw: -0.25,
+        spherePos: { x: -1.85, y: 0.085, z: 1.75 },
+        hasShelf: true, shelfCenter: { x: 1.35, z: -3.14 },
+        wellPos: { x: 1.35, z: -2.98 },
+        hasCage: true, hasLid: true, hasPartition: true,
+        partitionBox: { minX: -1.15, maxX: -0.78, minZ: 0.65, maxZ: 2.75 },
+        plateLid: { x: -0.75, z: -2.05 }, plateDoor: { x: 2.05, z: 1.15 },
+        hintPos: null, hintKind: null, hintLabel: '',
+        moodBgWarm: 0x201518, moodBgCool: 0x0b1220, moodMoon: 0xa2beff,
+      },
+    ];
+
+    function getLevelDef(idx) {
+      return LEVELS[Math.max(0, Math.min(LEVELS.length - 1, idx))];
+    }
+
+    function getWellWorldZ(def) {
+      return def.hasShelf ? def.wellPos.z - 0.14 : def.wellPos.z;
+    }
+
+    function createLevelState(levelIndex = 0, carry = null) {
+      const def = getLevelDef(levelIndex);
+      const sp = def.spherePos || { x: -99, y: -5, z: -99 };
       return {
-        lampOn: true,
-        lampX: ROOM.lampDefaultX,
-        lampY: ROOM.lampDefaultY,
-        lampZ: ROOM.lampDefaultZ,
-        chairX: ROOM.chairDefaultX,
-        chairZ: ROOM.chairDefaultZ,
-        chairYaw: ROOM.chairDefaultYaw,
-        sphereX: ROOM.chairDefaultX,
-        sphereY: ROOM.sphereFloatY,
-        sphereZ: ROOM.chairDefaultZ,
-        holding: null, // 'lamp' | 'chair' | 'sphere' | null
+        levelIndex: def.id - 1,
+        lampOn: def.lampOn,
+        lampX: def.lampPos.x,
+        lampY: def.lampPos.y,
+        lampZ: def.lampPos.z,
+        chairX: def.chairPos.x,
+        chairZ: def.chairPos.z,
+        chairYaw: def.chairYaw,
+        sphereX: sp.x,
+        sphereY: sp.y,
+        sphereZ: sp.z,
+        holding: null,
         hasKey: false,
         keyRaised: false,
         doorOpen: false,
         lampToggles: 0,
         moveCount: 0,
         elapsedSec: 0,
+        totalMoves: carry ? carry.totalMoves : 0,
+        totalLampToggles: carry ? carry.totalLampToggles : 0,
+        totalElapsedSec: carry ? carry.totalElapsedSec : 0,
         discoveries: [],
         heardLines: [],
         lastLineId: null,
       };
     }
 
+    let maxClearedLevel = (() => {
+      try {
+        return Math.max(0, Math.min(LEVELS.length, Number(localStorage.getItem(STORAGE_MAX_LEVEL) || 0)));
+      } catch {
+        return 0;
+      }
+    })();
+
+    function saveMaxCleared(count) {
+      maxClearedLevel = Math.max(maxClearedLevel, Math.min(LEVELS.length, count));
+      try { localStorage.setItem(STORAGE_MAX_LEVEL, String(maxClearedLevel)); } catch {}
+    }
+
     let mode = 'title'; // 'title' | 'playing' | 'paused' | 'gameover'
     let endingPending = false;
     let endingTimer = 0;
-    let state = createInitialState();
+    let levelTransitionPending = false;
+    let levelTransitionTimer = 0;
+    let state = createLevelState(0);
 
     function distXZ(ax, az, bx, bz) {
       return Math.hypot(ax - bx, az - bz);
@@ -852,7 +1176,17 @@
     }
 
     function isShelfPhased(s) {
-      return isPhasedByLamp(s, ROOM.shelfCenterX, ROOM.shelfCenterZ);
+      const def = getLevelDef(s.levelIndex);
+      if (!def.hasShelf) return true;
+      return isPhasedByLamp(s, def.shelfCenter.x, def.shelfCenter.z);
+    }
+
+    function isPartitionPhased(s) {
+      const def = getLevelDef(s.levelIndex);
+      if (!def.hasPartition || !def.partitionBox) return true;
+      const cx = (def.partitionBox.minX + def.partitionBox.maxX) / 2;
+      const cz = (def.partitionBox.minZ + def.partitionBox.maxZ) / 2;
+      return isPhasedByLamp(s, cx, cz);
     }
 
     function isChairPhased(s) {
@@ -873,37 +1207,70 @@
     }
 
     function isChairOverWell(s) {
+      const def = getLevelDef(s.levelIndex);
       return (
         s.holding !== 'chair' &&
-        distXZ(s.chairX, s.chairZ, ROOM.shelfWellX, ROOM.shelfWellZ) <= ROOM.updraftRadius
+        distXZ(s.chairX, s.chairZ, def.wellPos.x, def.wellPos.z) <= ROOM.updraftRadius
       );
     }
 
-    function isPointInsideDesk(x, z, pad = 0.0) {
-      const d = ROOM.deskBox;
-      return x > d.minX - pad && x < d.maxX + pad && z > d.minZ - pad && z < d.maxZ + pad;
+    function isPlatePressed(s, plate) {
+      if (!plate) return true;
+      if (s.holding !== 'sphere' && s.sphereY > 0 && s.sphereY < 0.35 && distXZ(s.sphereX, s.sphereZ, plate.x, plate.z) <= ROOM.plateRadius) return true;
+      if (s.holding !== 'chair' && distXZ(s.chairX, s.chairZ, plate.x, plate.z) <= ROOM.plateRadius + 0.08) return true;
+      if (s.holding !== 'lamp' && s.lampY < 0.35 && distXZ(s.lampX, s.lampZ, plate.x, plate.z) <= ROOM.plateRadius) return true;
+      return false;
     }
 
-    function clampFloorPos(x, z, shelfSolid, allowDesk = false, pad = 0.24) {
+    function isLidOpen(s) {
+      const def = getLevelDef(s.levelIndex);
+      if (!def.hasLid) return true;
+      return isPlatePressed(s, def.plateLid);
+    }
+
+    function isDoorLatchOpen(s) {
+      const def = getLevelDef(s.levelIndex);
+      if (!def.plateDoor) return true;
+      return isPlatePressed(s, def.plateDoor);
+    }
+
+    function isPointInsideBox(x, z, b, pad = 0.0) {
+      return x > b.minX - pad && x < b.maxX + pad && z > b.minZ - pad && z < b.maxZ + pad;
+    }
+
+    function isPointInsideDesk(x, z, pad = 0.0) {
+      return isPointInsideBox(x, z, ROOM.deskBox, pad);
+    }
+
+    function pushOutOfBox(x, z, b, pad) {
+      const dl = Math.abs(x - (b.minX - pad));
+      const dr = Math.abs(b.maxX + pad - x);
+      const dt = Math.abs(z - (b.minZ - pad));
+      const db = Math.abs(b.maxZ + pad - z);
+      const m = Math.min(dl, dr, dt, db);
+      if (m === dr) return { x: b.maxX + pad, z };
+      if (m === dl) return { x: b.minX - pad, z };
+      if (m === db) return { x, z: b.maxZ + pad };
+      return { x, z: b.minZ - pad };
+    }
+
+    function clampFloorPos(x, z, shelfSolid, allowDesk = false, pad = 0.24, shelfCenter = { x: 1.35, z: -3.14 }, solidPartition = null) {
       let nx = Math.max(ROOM.minX, Math.min(ROOM.maxX, x));
       let nz = Math.max(-3.04, Math.min(ROOM.maxZ - 0.16, z));
 
       if (!allowDesk && isPointInsideDesk(nx, nz, pad)) {
-        const d = ROOM.deskBox;
-        const dl = Math.abs(nx - (d.minX - pad));
-        const dr = Math.abs(d.maxX + pad - nx);
-        const dt = Math.abs(nz - (d.minZ - pad));
-        const db = Math.abs(d.maxZ + pad - nz);
-        const m = Math.min(dl, dr, dt, db);
-        if (m === dr) nx = d.maxX + pad;
-        else if (m === dl) nx = d.minX - pad;
-        else if (m === db) nz = d.maxZ + pad;
-        else nz = d.minZ - pad;
+        const out = pushOutOfBox(nx, nz, ROOM.deskBox, pad);
+        nx = out.x; nz = out.z;
+      }
+
+      if (solidPartition && isPointInsideBox(nx, nz, solidPartition, pad)) {
+        const out = pushOutOfBox(nx, nz, solidPartition, pad);
+        nx = out.x; nz = out.z;
       }
 
       if (shelfSolid) {
-        const sMinX = ROOM.shelfCenterX - 1.04;
-        const sMaxX = ROOM.shelfCenterX + 1.04;
+        const sMinX = shelfCenter.x - 1.04;
+        const sMaxX = shelfCenter.x + 1.04;
         const sMaxZ = -2.52;
         if (nx > sMinX && nx < sMaxX && nz < sMaxZ) {
           nz = sMaxZ;
@@ -914,20 +1281,32 @@
     }
 
     function updateWorldInvariants(s) {
+      const def = getLevelDef(s.levelIndex);
       let chairEjected = false;
-      const shelfSolid = !isShelfPhased(s);
+      const shelfSolid = def.hasShelf && !isShelfPhased(s);
+      const partSolid = def.hasPartition && !isPartitionPhased(s) ? def.partitionBox : null;
 
       if (shelfSolid && s.holding !== 'chair') {
-        const sMinX = ROOM.shelfCenterX - 1.04;
-        const sMaxX = ROOM.shelfCenterX + 1.04;
+        const sMinX = def.shelfCenter.x - 1.04;
+        const sMaxX = def.shelfCenter.x + 1.04;
         if (s.chairX > sMinX && s.chairX < sMaxX && s.chairZ < -2.52) {
           s.chairZ = ROOM.shelfEjectZ;
           chairEjected = true;
         }
       }
 
+      if (partSolid && s.holding !== 'chair' && isPointInsideBox(s.chairX, s.chairZ, partSolid, 0.22)) {
+        const out = pushOutOfBox(s.chairX, s.chairZ, partSolid, 0.26);
+        s.chairX = out.x; s.chairZ = out.z;
+        chairEjected = true;
+      }
+
       let sphereChanged = 'none';
-      if (s.holding !== 'sphere') {
+      if (def.spherePos && s.holding !== 'sphere') {
+        if (partSolid && isPointInsideBox(s.sphereX, s.sphereZ, partSolid, 0.12)) {
+          const out = pushOutOfBox(s.sphereX, s.sphereZ, partSolid, 0.18);
+          s.sphereX = out.x; s.sphereZ = out.z;
+        }
         const shouldFloat = isInChairUpdraft(s, s.sphereX, s.sphereZ);
         const wasFloating = s.sphereY > 0.5;
         if (shouldFloat && !wasFloating) {
@@ -941,7 +1320,10 @@
 
       let keyChanged = 'none';
       if (!s.hasKey) {
-        const shouldRaise = isChairOverWell(s) && isShelfPhased(s);
+        const openTop = !def.hasCage || isLidOpen(s);
+        const shouldRaise = !def.hasCage
+          ? isShelfPhased(s)
+          : isShelfPhased(s) && openTop && isChairOverWell(s);
         if (shouldRaise && !s.keyRaised) {
           s.keyRaised = true;
           keyChanged = 'lift';
@@ -961,12 +1343,17 @@
     }
 
     function syncBodyAttributes() {
+      const def = getLevelDef(state.levelIndex);
       document.body.dataset.state = mode;
+      document.body.dataset.level = String(def.id);
       document.body.dataset.lamp = state.lampOn ? 'on' : 'off';
       document.body.dataset.holding = state.holding || 'none';
       document.body.dataset.shelfPhased = String(isShelfPhased(state));
+      document.body.dataset.partPhased = String(isPartitionPhased(state));
       document.body.dataset.doorPhased = String(isDoorPhased(state));
       document.body.dataset.chairPhased = String(isChairPhased(state));
+      document.body.dataset.lidOpen = String(isLidOpen(state));
+      document.body.dataset.latchOpen = String(isDoorLatchOpen(state));
       document.body.dataset.keyRaised = String(state.keyRaised);
       document.body.dataset.hasKey = String(state.hasKey);
       document.body.dataset.door = state.doorOpen ? 'open' : 'closed';
@@ -1060,9 +1447,25 @@
         { id: 'kt_2', speaker: 'Chair', text: 'My fingers are terrible at cages. Mostly because I have none.' },
         { id: 'kt_3', speaker: 'Narrator', text: 'Stubborn brass bars. Not a care for your warm manners.' },
       ],
+      trappedLid: [
+        { id: 'tl_1', speaker: 'Narrator', text: 'A solid brass lid. That floor wire probably has an opinion about it.' },
+        { id: 'tl_2', speaker: 'Chair', text: 'Sealed tight. Try leaning on something shiny.' },
+      ],
+      lockedLatch: [
+        { id: 'll_1', speaker: 'Narrator', text: 'The key fits, yet a brass bolt refuses to budge.' },
+        { id: 'll_2', speaker: 'Chair', text: 'Follow the shiny line on the floor. I dare you.' },
+      ],
+      plateDown: [
+        { id: 'pd_1', speaker: 'Narrator', text: 'A satisfying brass click somewhere across the floorboards.' },
+        { id: 'pd_2', speaker: 'Chair', text: 'Look at that. Weight is back in fashion.' },
+      ],
+      partitionSolid: [
+        { id: 'ps_1', speaker: 'Narrator', text: 'Solid mahogany screen. Very committed to dividing the room.' },
+        { id: 'ps_2', speaker: 'Chair', text: 'It’s terribly stubborn unless politely illuminated.' },
+      ],
       keyTaken: [
         { id: 'kta_1', speaker: 'Narrator', text: 'Well earned. And slightly inexplicable.' },
-        { id: 'kta_2', speaker: 'Chair', text: 'Do send a postcard from the hallway.' },
+        { id: 'kta_2', speaker: 'Chair', text: 'Do send a postcard from the next room.' },
       ],
       doorLockedSolid: [
         { id: 'dls_1', speaker: 'Narrator', text: 'Locked. Otherwise this would be a corridor.' },
@@ -1078,12 +1481,16 @@
       doorOpened: [
         { id: 'do_1', speaker: 'Narrator', text: 'The door yields. I shall spend the evening pretending I understood the room.' },
       ],
+      levelClear: [
+        { id: 'lc_1', speaker: 'Narrator', text: 'Well done. Another room waits just beyond the threshold.' },
+        { id: 'lc_2', speaker: 'Chair', text: 'Ah, moving on? Don’t forget to knock next door.' },
+      ],
       reset: [
         { id: 'rst_1', speaker: 'Narrator', text: 'Once more, from the top. Everything remembers its post.' },
       ],
       endingQuotes: [
+        '“Ten rooms survived. Tell the hallway coat rack I said hello.”',
         '“Try to remember me fondly. Or at least as mildly uplifting.”',
-        '“Enjoy the hallway. Tell the coat rack I said hello.”',
         '“Next time, don’t wave the lamp at everything you meet.”',
       ],
     };
@@ -2866,7 +3273,147 @@
       rBar.position.set(wellW / 2, wellH / 2, bz);
       brassWell.add(rBar);
     });
+    // Sliding solid brass lid over the well (present on L7–L10, opens via floor plate)
+    const wellLid = new THREE.Group();
+    const lidSlab = new THREE.Mesh(new THREE.BoxGeometry(wellW + 0.05, 0.032, wellD + 0.05), matBrass);
+    lidSlab.position.set(0, wellH + 0.018, 0);
+    wellLid.add(lidSlab);
+    const lidCross1 = new THREE.Mesh(new THREE.BoxGeometry(wellW + 0.06, 0.018, 0.032), matBrassAged);
+    lidCross1.position.set(0, wellH + 0.038, 0);
+    wellLid.add(lidCross1);
+    const lidCross2 = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.018, wellD + 0.06), matBrassAged);
+    lidCross2.position.set(0, wellH + 0.038, 0);
+    wellLid.add(lidCross2);
+    brassWell.add(wellLid);
     scene.add(brassWell);
+
+    // Subtle onboarding floor hint ring (shown strictly on L1, L2, L5!)
+    const hintGroup = new THREE.Group();
+    const hintRingMat = new THREE.MeshBasicMaterial({
+      color: 0xffd27a, transparent: true, opacity: 0.52, side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    const hintRingOuter = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.44, 36), hintRingMat);
+    hintRingOuter.rotation.x = -Math.PI / 2;
+    hintRingOuter.position.y = 0.022;
+    hintGroup.add(hintRingOuter);
+    const hintRingInner = new THREE.Mesh(
+      new THREE.RingGeometry(0.18, 0.22, 28),
+      new THREE.MeshBasicMaterial({
+        color: 0xffe4a8, transparent: true, opacity: 0.38, side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      })
+    );
+    hintRingInner.rotation.x = -Math.PI / 2;
+    hintRingInner.position.y = 0.024;
+    hintGroup.add(hintRingInner);
+    const hintBeacon = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.075, 0),
+      new THREE.MeshStandardMaterial({ color: 0xffdf96, emissive: 0xffaa38, emissiveIntensity: 0.9, roughness: 0.25, metalness: 0.8 })
+    );
+    hintBeacon.position.y = 0.38;
+    hintGroup.add(hintBeacon);
+    scene.add(hintGroup);
+
+    // Tall phaseable Wooden Partition Screen (used on L9 & L10!)
+    const matPartWood = makePhaseableWood(matMahogany);
+    const matPartDark = makePhaseableWood(matMahoganyDark);
+    const partPhaseMats = [matPartWood, matPartDark];
+    const partitionGroup = new THREE.Group();
+    const partSlab = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.38, 2.08), matPartDark);
+    partSlab.position.y = 1.19;
+    partSlab.castShadow = true;
+    partSlab.receiveShadow = true;
+    partitionGroup.add(partSlab);
+    [-0.68, 0, 0.68].forEach((pz) => {
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.84, 0.48), matPartWood);
+      panel.position.set(0, 1.18, pz);
+      partitionGroup.add(panel);
+    });
+    // Solid brass hinges & foot caps (brass stays solid even while wood phases!)
+    [0.35, 1.18, 2.02].forEach((hy) => {
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.055, 2.12), matBrassAged);
+      cap.position.y = hy;
+      partitionGroup.add(cap);
+    });
+    const partHit = new THREE.Mesh(
+      new THREE.BoxGeometry(0.32, 2.38, 2.14),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    partHit.position.y = 1.19;
+    registerInteractable(partHit, 'partition', 'Mahogany Screen');
+    partitionGroup.add(partHit);
+    partitionGroup.visible = false;
+    scene.add(partitionGroup);
+
+    // Helper: create sunken inlaid brass pressure plate + connecting floor wire
+    function makePlateSystem(colorOff, colorOn) {
+      const g = new THREE.Group();
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.59, 0.022, 32), matBrassAged);
+      rim.position.y = 0.011;
+      g.add(rim);
+      const discMat = new THREE.MeshStandardMaterial({
+        color: colorOff, emissive: colorOff, emissiveIntensity: 0.25,
+        roughness: 0.34, metalness: 0.85,
+      });
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.48, 0.026, 28), discMat);
+      disc.position.y = 0.018;
+      g.add(disc);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: colorOn, transparent: true, opacity: 0.24, side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.40, 32), ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.036;
+      g.add(ring);
+      g.visible = false;
+      scene.add(g);
+
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: colorOff, transparent: true, opacity: 0.72,
+      });
+      const wireSeg1 = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.008, 1), wireMat);
+      const wireSeg2 = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.008, 1), wireMat);
+      wireSeg1.visible = false;
+      wireSeg2.visible = false;
+      scene.add(wireSeg1);
+      scene.add(wireSeg2);
+
+      function setWire(ax, az, bx, bz) {
+        // Right-angle inlaid L-shaped brass conduit on floor at y=0.011
+        const cornerX = bx;
+        const cornerZ = az;
+        const len1 = Math.abs(cornerX - ax);
+        const len2 = Math.abs(bz - cornerZ);
+        if (len1 > 0.02) {
+          wireSeg1.scale.set(1, 1, len1);
+          wireSeg1.position.set((ax + cornerX) / 2, 0.012, az);
+          wireSeg1.rotation.y = Math.PI / 2;
+          wireSeg1.visible = true;
+        } else {
+          wireSeg1.visible = false;
+        }
+        if (len2 > 0.02) {
+          wireSeg2.scale.set(1, 1, len2);
+          wireSeg2.position.set(cornerX, 0.012, (cornerZ + bz) / 2);
+          wireSeg2.rotation.y = 0;
+          wireSeg2.visible = true;
+        } else {
+          wireSeg2.visible = false;
+        }
+      }
+
+      function setVisible(v) {
+        g.visible = v;
+        if (!v) { wireSeg1.visible = false; wireSeg2.visible = false; }
+      }
+
+      return { group: g, disc, discMat, ringMat, wireMat, setWire, setVisible };
+    }
+
+    const plateLidSys = makePlateSystem(0x8c6334, 0xffd066);
+    const plateDoorSys = makePlateSystem(0x526b8c, 0x7be0ff);
 
     // The Brass Skeleton Key (visible inside well when shelf phases; rises on chair updraft!)
     const keyGroup = new THREE.Group();
@@ -3251,6 +3798,12 @@
     registerInteractable(doorHit, 'door', 'Study Door');
     doorLeaf.add(doorHit);
 
+    // Horizontal solid brass deadbolt bar across Study Door (visible when def.plateDoor !== null)
+    const doorLatchBar = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.068, 0.64), matBrass);
+    doorLatchBar.position.set(-0.078, 1.24, doorW / 2 + 0.14);
+    doorLatchBar.visible = false;
+    doorLeaf.add(doorLatchBar);
+
     doorPivot.add(doorLeaf);
     scene.add(doorPivot);
 
@@ -3386,8 +3939,11 @@
       darkBlend: 0,      // 0 = lamp on, 1 = lamp off
       deskPhase: 1,
       shelfPhase: 0,
+      partPhase: 0,
       chairPhase: 1,
       doorPhase: 0,
+      lidOpen: 0,
+      latchOpen: 0,
       lampX: ROOM.lampDefaultX,
       lampY: ROOM.lampDefaultY,
       lampZ: ROOM.lampDefaultZ,
@@ -3470,12 +4026,16 @@
       }
       raycaster.setFromCamera(ndc, camera);
       const hits = raycaster.intersectObjects(interactables, false);
+      const def = getLevelDef(state.levelIndex);
       const shelfPhased = isShelfPhased(state);
+      const partPhased = isPartitionPhased(state);
       let firstHit = null;
       for (const h of hits) {
         const id = h.object.userData.interactId;
         if (id === 'key' && (state.hasKey || !shelfPhased)) continue;
-        if (id === 'bookshelf' && shelfPhased) continue;
+        if (id === 'bookshelf' && (!def.hasShelf || shelfPhased)) continue;
+        if (id === 'partition' && (!def.hasPartition || partPhased)) continue;
+        if (id === 'sphere' && !def.spherePos) continue;
         if (id === 'door' && state.doorOpen) continue;
         if (id === state.holding) continue;
         if (h.distance >= 6.8) continue;
@@ -3487,7 +4047,11 @@
       return firstHit;
     }
 
+    let lastLidOpenState = false;
+    let lastLatchOpenState = false;
+
     function handleInvariantsFeedback(inv) {
+      const def = getLevelDef(state.levelIndex);
       if (!inv) return;
       if (inv.chairEjected) {
         audio.chairWood(false);
@@ -3501,27 +4065,39 @@
       }
       if (inv.keyChanged === 'lift') {
         audio.keyChime();
-        spawnDustBurst(ROOM.shelfWellX, 0.42, ROOM.shelfWellZ, 10, 0.45);
+        spawnDustBurst(def.wellPos.x, 0.42, getWellWorldZ(def), 10, 0.45);
       } else if (inv.keyChanged === 'drop') {
         audio.chairWood(true);
       }
+      const nowLid = isLidOpen(state);
+      const nowLatch = isDoorLatchOpen(state);
+      if (def.plateLid && nowLid && !lastLidOpenState) {
+        audio.keyChime();
+        if (recordDiscovery('plate_lid_open')) sayFrom(LINES.plateDown);
+      }
+      if (def.plateDoor && nowLatch && !lastLatchOpenState) {
+        audio.keyChime();
+        if (recordDiscovery('plate_door_open')) sayFrom(LINES.plateDown);
+      }
+      lastLidOpenState = nowLid;
+      lastLatchOpenState = nowLatch;
     }
 
     function pickUp(id) {
+      const def = getLevelDef(state.levelIndex);
+      if (id === 'sphere' && !def.spherePos) return false;
       if (state.holding !== null) return false;
       state.holding = id;
       state.moveCount += 1;
+      state.totalMoves += 1;
       const inv = updateWorldInvariants(state);
       if (id === 'lamp') {
         audio.chairWood(true);
         sayFrom(LINES.lampPick);
       } else if (id === 'chair') {
         audio.chairWood(true);
-        if (inv.sphereChanged === 'drop') {
-          sayFrom(LINES.chairPickAfterSphere);
-        } else {
-          sayFrom(LINES.chairPick);
-        }
+        if (inv.sphereChanged === 'drop') sayFrom(LINES.chairPickAfterSphere);
+        else sayFrom(LINES.chairPick);
       } else if (id === 'sphere') {
         audio.keyChime();
         sayFrom(LINES.spherePick);
@@ -3533,9 +4109,11 @@
     }
 
     function dropHeldAt(targetX, targetZ) {
+      const def = getLevelDef(state.levelIndex);
       const held = state.holding;
       if (!held) return false;
-      const shelfSolid = !isShelfPhased(state);
+      const shelfSolid = def.hasShelf && !isShelfPhased(state);
+      const partSolid = def.hasPartition && !isPartitionPhased(state) ? def.partitionBox : null;
       let onWell = false;
       let onDesk = false;
 
@@ -3546,34 +4124,26 @@
           state.lampY = ROOM.deskTopY;
           onDesk = true;
         } else {
-          const clamped = clampFloorPos(targetX, targetZ, shelfSolid, false, 0.22);
-          state.lampX = clamped.x;
-          state.lampZ = clamped.z;
-          state.lampY = 0;
+          const clamped = clampFloorPos(targetX, targetZ, shelfSolid, false, 0.22, def.shelfCenter, partSolid);
+          state.lampX = clamped.x; state.lampZ = clamped.z; state.lampY = 0;
         }
         audio.chairWood(false);
       } else if (held === 'chair') {
-        if (!shelfSolid && distXZ(targetX, targetZ, ROOM.shelfWellX, ROOM.shelfWellZ) <= 0.78) {
-          state.chairX = ROOM.shelfWellX;
-          state.chairZ = ROOM.shelfWellZ;
-          state.chairYaw = 0;
+        if (!shelfSolid && def.hasCage && distXZ(targetX, targetZ, def.wellPos.x, def.wellPos.z) <= 0.78) {
+          state.chairX = def.wellPos.x; state.chairZ = def.wellPos.z; state.chairYaw = 0;
           onWell = true;
         } else {
-          const clamped = clampFloorPos(targetX, targetZ, shelfSolid, false, 0.26);
-          state.chairX = clamped.x;
-          state.chairZ = clamped.z;
+          const clamped = clampFloorPos(targetX, targetZ, shelfSolid, false, 0.26, def.shelfCenter, partSolid);
+          state.chairX = clamped.x; state.chairZ = clamped.z;
         }
         audio.chairWood(false);
       } else if (held === 'sphere') {
         if (isPointInsideDesk(targetX, targetZ, 0.0)) {
-          state.sphereX = targetX;
-          state.sphereZ = targetZ;
-          state.sphereY = ROOM.deskTopY + 0.055;
+          state.sphereX = targetX; state.sphereZ = targetZ; state.sphereY = ROOM.deskTopY + 0.055;
           onDesk = true;
         } else {
-          const clamped = clampFloorPos(targetX, targetZ, shelfSolid, false, 0.14);
-          state.sphereX = clamped.x;
-          state.sphereZ = clamped.z;
+          const clamped = clampFloorPos(targetX, targetZ, shelfSolid, false, 0.14, def.shelfCenter, partSolid);
+          state.sphereX = clamped.x; state.sphereZ = clamped.z;
           state.sphereY = isInChairUpdraft(state, clamped.x, clamped.z) ? ROOM.sphereFloatY : ROOM.sphereRestY;
         }
         audio.chairWood(false);
@@ -3584,7 +4154,7 @@
       handleInvariantsFeedback(inv);
 
       if (held === 'lamp') {
-        if (isShelfPhased(state) && recordDiscovery('saw_phase_shelf')) {
+        if (def.hasShelf && isShelfPhased(state) && recordDiscovery('saw_phase_shelf')) {
           say(LINES.shelfPhasedFirst);
         } else if (isDoorPhased(state) && recordDiscovery('saw_phase_door')) {
           say(LINES.doorLockedPhasedFirst);
@@ -3616,7 +4186,8 @@
 
     function performInteract(id) {
       audio.unlock();
-      if (!id || mode !== 'playing' || endingPending) return;
+      if (!id || mode !== 'playing' || endingPending || levelTransitionPending) return;
+      const def = getLevelDef(state.levelIndex);
 
       if (state.holding !== null) {
         dropHeldInFront();
@@ -3626,11 +4197,12 @@
       if (id === 'lamp') {
         state.lampOn = !state.lampOn;
         state.lampToggles += 1;
+        state.totalLampToggles += 1;
         anim.chainPull = 1.0;
         audio.lampClick(state.lampOn);
         const inv = updateWorldInvariants(state);
         handleInvariantsFeedback(inv);
-        if (state.lampOn && isShelfPhased(state) && recordDiscovery('saw_phase_shelf')) {
+        if (def.hasShelf && state.lampOn && isShelfPhased(state) && recordDiscovery('saw_phase_shelf')) {
           say(LINES.shelfPhasedFirst);
         } else if (!inv.chairEjected) {
           sayFrom(state.lampOn ? LINES.lampOn : LINES.lampOff);
@@ -3640,6 +4212,7 @@
       }
 
       if (id === 'bookshelf') {
+        if (!def.hasShelf) return;
         if (!isShelfPhased(state)) {
           anim.shelfShake = 1.0;
           audio.shelfHeavyGroan();
@@ -3648,6 +4221,13 @@
           sayFrom(LINES.shelfPhased);
         }
         syncBodyAttributes();
+        return;
+      }
+
+      if (id === 'partition') {
+        if (!def.hasPartition) return;
+        audio.shelfHeavyGroan();
+        sayFrom(LINES.partitionSolid);
         return;
       }
 
@@ -3663,7 +4243,12 @@
 
       if (id === 'key') {
         if (state.hasKey || !isShelfPhased(state)) return;
-        if (!state.keyRaised) {
+        if (def.hasLid && !isLidOpen(state)) {
+          audio.doorLocked();
+          sayFrom(LINES.trappedLid);
+          return;
+        }
+        if (def.hasCage && !state.keyRaised) {
           audio.doorLocked();
           recordDiscovery('saw_trapped_key');
           sayFrom(LINES.keyTrapped);
@@ -3673,7 +4258,7 @@
         audio.keyChime();
         keySlot.classList.add('acquired');
         keySlotText.textContent = 'Brass Key';
-        spawnDustBurst(ROOM.shelfWellX, ROOM.keyFloatY, ROOM.shelfWellZ, 12, 0.52);
+        spawnDustBurst(def.wellPos.x, ROOM.keyFloatY, getWellWorldZ(def), 12, 0.52);
         sayFrom(LINES.keyTaken);
         syncBodyAttributes();
         return;
@@ -3691,13 +4276,179 @@
           }
           return;
         }
+        if (!isDoorLatchOpen(state)) {
+          audio.doorLocked();
+          sayFrom(LINES.lockedLatch);
+          return;
+        }
         state.doorOpen = true;
         audio.doorUnlock();
-        sayFrom(LINES.doorOpened);
+        saveMaxCleared(state.levelIndex + 1);
         syncBodyAttributes();
-        endingPending = true;
-        endingTimer = 2.0;
+        if (state.levelIndex < LEVELS.length - 1) {
+          sayFrom(LINES.levelClear);
+          levelTransitionPending = true;
+          levelTransitionTimer = 1.45;
+        } else {
+          sayFrom(LINES.doorOpened);
+          endingPending = true;
+          endingTimer = 2.0;
+        }
       }
+    }
+
+    // Level picker rendering helper (shared between Title drawer and Pause modal)
+    const titleLevelGrid = document.getElementById('title-level-grid');
+    const pauseLevelGrid = document.getElementById('pause-level-grid');
+    const titleLevelDrawer = document.getElementById('title-level-drawer');
+    const levelBadgeEl = document.getElementById('level-badge');
+    const levelTitleHudEl = document.getElementById('level-title-hud');
+
+    function renderLevelPickers() {
+      const grids = [titleLevelGrid, pauseLevelGrid];
+      grids.forEach((grid) => {
+        if (!grid) return;
+        grid.innerHTML = '';
+        LEVELS.forEach((lv, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'level-btn';
+          if (i === state.levelIndex) btn.classList.add('current');
+          if (i < maxClearedLevel) btn.classList.add('cleared');
+          btn.textContent = String(lv.id);
+          btn.title = lv.title;
+          btn.setAttribute('aria-label', `Play Level ${lv.id}: ${lv.title}`);
+          btn.addEventListener('click', () => {
+            audio.unlock();
+            titleLevelDrawer.classList.remove('open');
+            loadLevel(i, false);
+            mode = 'playing';
+            syncBodyAttributes();
+            say({ id: `lv_intro_${lv.id}`, speaker: 'Narrator', text: lv.intro });
+          });
+          grid.appendChild(btn);
+        });
+      });
+    }
+
+    function applyLevelVisuals(def) {
+      const wellZ = getWellWorldZ(def);
+      shelfGroup.visible = def.hasShelf;
+      floorMark.visible = def.hasShelf;
+      shelfGroup.position.set(def.shelfCenter.x, 0, def.shelfCenter.z);
+      floorMark.position.set(def.shelfCenter.x, 0.007, def.shelfCenter.z);
+
+      brassWell.visible = def.hasCage;
+      brassWell.position.set(def.wellPos.x, 0, wellZ);
+      wellLid.visible = def.hasLid;
+      wellGlow.position.set(def.wellPos.x, 0.018, wellZ);
+      keyLight.position.set(def.wellPos.x, 0.45, wellZ + 0.08);
+      sphereGroup.visible = Boolean(def.spherePos);
+
+      if (def.hasPartition && def.partitionBox) {
+        const pb = def.partitionBox;
+        const cx = (pb.minX + pb.maxX) / 2;
+        const cz = (pb.minZ + pb.maxZ) / 2;
+        const d = Math.max(0.4, pb.maxZ - pb.minZ);
+        partitionGroup.visible = true;
+        partitionGroup.position.set(cx, 0, cz);
+        partitionGroup.scale.set(1.0, 1, d / 2.1);
+      } else {
+        partitionGroup.visible = false;
+      }
+
+      if (def.plateLid) {
+        plateLidSys.group.position.set(def.plateLid.x, 0, def.plateLid.z);
+        plateLidSys.setVisible(true);
+        plateLidSys.setWire(def.plateLid.x, def.plateLid.z, def.wellPos.x, wellZ);
+      } else {
+        plateLidSys.setVisible(false);
+      }
+
+      if (def.plateDoor) {
+        plateDoorSys.group.position.set(def.plateDoor.x, 0, def.plateDoor.z);
+        plateDoorSys.setVisible(true);
+        plateDoorSys.setWire(def.plateDoor.x, def.plateDoor.z, ROOM.doorX - 0.06, ROOM.doorZ);
+        doorLatchBar.visible = true;
+      } else {
+        plateDoorSys.setVisible(false);
+        doorLatchBar.visible = false;
+      }
+
+      if (def.hintPos) {
+        hintGroup.visible = true;
+        hintGroup.position.set(def.hintPos.x, 0, def.hintPos.z);
+      } else {
+        hintGroup.visible = false;
+      }
+
+      bgWarm.setHex(def.moodBgWarm);
+      bgCool.setHex(def.moodBgCool);
+      moonDir.color.setHex(def.moodMoon);
+
+      levelBadgeEl.textContent = `Level ${def.id} / ${LEVELS.length}`;
+      levelTitleHudEl.textContent = def.title;
+      renderLevelPickers();
+    }
+
+    function loadLevel(levelIndex, carryTotals = false) {
+      const carry = carryTotals
+        ? {
+            totalMoves: state.totalMoves,
+            totalLampToggles: state.totalLampToggles,
+            totalElapsedSec: state.totalElapsedSec,
+          }
+        : null;
+      const def = getLevelDef(levelIndex);
+      state = createLevelState(levelIndex, carry);
+      updateWorldInvariants(state);
+      lastLidOpenState = isLidOpen(state);
+      lastLatchOpenState = isDoorLatchOpen(state);
+      endingPending = false;
+      endingTimer = 0;
+      levelTransitionPending = false;
+      levelTransitionTimer = 0;
+      doorFade.style.opacity = '0';
+
+      player.x = ROOM.playerSpawn.x;
+      player.y = ROOM.playerSpawn.y;
+      player.z = ROOM.playerSpawn.z;
+      player.yaw = ROOM.playerSpawn.yaw;
+      player.pitch = ROOM.playerSpawn.pitch;
+      player.trauma = 0;
+
+      anim.lampX = state.lampX;
+      anim.lampY = state.lampY;
+      anim.lampZ = state.lampZ;
+      anim.chairX = state.chairX;
+      anim.chairZ = state.chairZ;
+      anim.chairY = 0;
+      anim.chairYaw = state.chairYaw;
+      anim.sphereX = state.sphereX;
+      anim.sphereY = state.sphereY;
+      anim.sphereZ = state.sphereZ;
+      anim.keyY = state.keyRaised ? ROOM.keyFloatY : ROOM.keyRestY;
+      anim.deskPhase = isDeskPhased(state) ? 1 : 0;
+      anim.shelfPhase = isShelfPhased(state) ? 1 : 0;
+      anim.partPhase = isPartitionPhased(state) ? 1 : 0;
+      anim.chairPhase = isChairPhased(state) ? 1 : 0;
+      anim.doorPhase = isDoorPhased(state) ? 1 : 0;
+      anim.lidOpen = isLidOpen(state) ? 1 : 0;
+      anim.latchOpen = isDoorLatchOpen(state) ? 1 : 0;
+      anim.shelfShake = 0;
+      anim.doorAngle = 0;
+      anim.darkBlend = state.lampOn ? 0 : 1;
+
+      applyLevelVisuals(def);
+      keySlot.classList.remove('acquired');
+      keySlotText.textContent = 'Key';
+      actionBtn.classList.remove('visible');
+      clearSubtitles();
+      syncBodyAttributes();
+    }
+
+    function resetPuzzle() {
+      loadLevel(state.levelIndex, false);
     }
 
     // Expose tiny state helper cleanly for automated QA verification
@@ -3706,14 +4457,22 @@
         mode,
         ...state,
         shelfPhased: isShelfPhased(state),
+        partPhased: isPartitionPhased(state),
         doorPhased: isDoorPhased(state),
         chairPhased: isChairPhased(state),
         deskPhased: isDeskPhased(state),
+        lidOpen: isLidOpen(state),
+        latchOpen: isDoorLatchOpen(state),
         playerX: player.x,
         playerZ: player.z,
         yaw: player.yaw,
         pitch: player.pitch,
       }),
+      loadLevel: (idx) => {
+        loadLevel(idx, false);
+        mode = 'playing';
+        syncBodyAttributes();
+      },
       lookAt: (tx, ty, tz) => {
         const dx = tx - player.x;
         const dy = ty - player.y;
@@ -3733,15 +4492,17 @@
     // ------------------------------------------------------------------
     function startGame() {
       audio.unlock();
+      titleLevelDrawer.classList.remove('open');
       if (mode === 'title' || mode === 'gameover') {
-        resetPuzzle();
+        loadLevel(mode === 'gameover' ? 0 : state.levelIndex, false);
       }
       mode = 'playing';
       syncBodyAttributes();
       document.activeElement?.blur?.();
       keys.clear();
+      const def = getLevelDef(state.levelIndex);
       if (!endingPending && state.elapsedSec < 0.5) {
-        sayFrom(LINES.intro);
+        say({ id: `lv_intro_${def.id}`, speaker: 'Narrator', text: def.intro });
       }
     }
 
@@ -3751,6 +4512,7 @@
       keys.clear();
       touchMove.active = false;
       touchMove.x = 0; touchMove.y = 0;
+      renderLevelPickers();
       updateActionButton(null);
       syncBodyAttributes();
     }
@@ -3762,42 +4524,6 @@
       syncBodyAttributes();
     }
 
-    function resetPuzzle() {
-      state = createInitialState();
-      endingPending = false;
-      endingTimer = 0;
-      doorFade.style.opacity = '0';
-      player.x = ROOM.playerSpawn.x;
-      player.y = ROOM.playerSpawn.y;
-      player.z = ROOM.playerSpawn.z;
-      player.yaw = ROOM.playerSpawn.yaw;
-      player.pitch = ROOM.playerSpawn.pitch;
-      player.trauma = 0;
-      anim.lampX = ROOM.lampDefaultX;
-      anim.lampY = ROOM.lampDefaultY;
-      anim.lampZ = ROOM.lampDefaultZ;
-      anim.chairX = ROOM.chairDefaultX;
-      anim.chairZ = ROOM.chairDefaultZ;
-      anim.chairY = 0;
-      anim.chairYaw = ROOM.chairDefaultYaw;
-      anim.sphereX = ROOM.chairDefaultX;
-      anim.sphereY = ROOM.sphereFloatY;
-      anim.sphereZ = ROOM.chairDefaultZ;
-      anim.keyY = ROOM.keyRestY;
-      anim.deskPhase = 1;
-      anim.shelfPhase = 0;
-      anim.chairPhase = 1;
-      anim.doorPhase = 0;
-      anim.shelfShake = 0;
-      anim.doorAngle = 0;
-      anim.darkBlend = 0;
-      keySlot.classList.remove('acquired');
-      keySlotText.textContent = 'Key';
-      actionBtn.classList.remove('visible');
-      clearSubtitles();
-      syncBodyAttributes();
-    }
-
     function formatTime(sec) {
       const s = Math.max(0, Math.floor(sec));
       const m = Math.floor(s / 60);
@@ -3806,18 +4532,26 @@
 
     function showEnding() {
       mode = 'gameover';
-      document.getElementById('stat-time').textContent = formatTime(state.elapsedSec);
-      document.getElementById('stat-lamps').textContent = String(state.lampToggles);
-      document.getElementById('stat-moves').textContent = String(state.moveCount);
+      document.getElementById('ending-title').textContent = 'All Ten Rooms Cleared';
+      document.getElementById('stat-time').textContent = formatTime(state.totalElapsedSec || state.elapsedSec);
+      document.getElementById('stat-lamps').textContent = String(state.totalLampToggles || state.lampToggles);
+      document.getElementById('stat-moves').textContent = String(state.totalMoves || state.moveCount);
       document.getElementById('ending-quote').textContent =
-        LINES.endingQuotes[state.moveCount % LINES.endingQuotes.length];
+        LINES.endingQuotes[(state.totalMoves || state.moveCount) % LINES.endingQuotes.length];
       updateActionButton(null);
       syncBodyAttributes();
     }
 
     // UI Buttons
     document.getElementById('btn-play').addEventListener('click', startGame);
-    document.getElementById('btn-play-again').addEventListener('click', startGame);
+    document.getElementById('btn-levels-toggle').addEventListener('click', () => {
+      renderLevelPickers();
+      titleLevelDrawer.classList.toggle('open');
+    });
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      loadLevel(0, false);
+      startGame();
+    });
     document.getElementById('btn-pause').addEventListener('click', (e) => { e.currentTarget.blur(); pauseGame(); });
     document.getElementById('btn-resume').addEventListener('click', resumeGame);
     document.getElementById('btn-restart-hud').addEventListener('click', (e) => {
@@ -3921,29 +4655,31 @@
       raycaster.setFromCamera(ndc, camera);
       dragPlane.constant = id === 'lamp' ? -0.45 : 0;
       if (raycaster.ray.intersectPlane(dragPlane, scratchVec)) {
-        const shelfSolid = !isShelfPhased(state);
+        const def = getLevelDef(state.levelIndex);
+        const shelfSolid = def.hasShelf && !isShelfPhased(state);
+        const partSolid = def.hasPartition && !isPartitionPhased(state) ? def.partitionBox : null;
         if (id === 'lamp') {
           if (isPointInsideDesk(scratchVec.x, scratchVec.z, 0.04)) {
             state.lampX = Math.max(ROOM.deskBox.minX + 0.25, Math.min(ROOM.deskBox.maxX - 0.25, scratchVec.x));
             state.lampZ = Math.max(ROOM.deskBox.minZ + 0.25, Math.min(ROOM.deskBox.maxZ - 0.25, scratchVec.z));
             state.lampY = ROOM.deskTopY;
           } else {
-            const c = clampFloorPos(scratchVec.x, scratchVec.z, shelfSolid, false, 0.22);
+            const c = clampFloorPos(scratchVec.x, scratchVec.z, shelfSolid, false, 0.22, def.shelfCenter, partSolid);
             state.lampX = c.x; state.lampZ = c.z; state.lampY = 0;
           }
           state.holding = 'lamp';
         } else if (id === 'chair') {
-          if (!shelfSolid && distXZ(scratchVec.x, scratchVec.z, ROOM.shelfWellX, ROOM.shelfWellZ) <= 0.78) {
-            state.chairX = ROOM.shelfWellX; state.chairZ = ROOM.shelfWellZ; state.chairYaw = 0;
+          if (!shelfSolid && def.hasCage && distXZ(scratchVec.x, scratchVec.z, def.wellPos.x, def.wellPos.z) <= 0.78) {
+            state.chairX = def.wellPos.x; state.chairZ = def.wellPos.z; state.chairYaw = 0;
           } else {
-            const c = clampFloorPos(scratchVec.x, scratchVec.z, shelfSolid, false, 0.26);
+            const c = clampFloorPos(scratchVec.x, scratchVec.z, shelfSolid, false, 0.26, def.shelfCenter, partSolid);
             state.chairX = c.x; state.chairZ = c.z;
           }
           state.holding = 'chair';
           const inv = updateWorldInvariants(state);
           handleInvariantsFeedback(inv);
-        } else if (id === 'sphere') {
-          const c = clampFloorPos(scratchVec.x, scratchVec.z, shelfSolid, true, 0.14);
+        } else if (id === 'sphere' && def.spherePos) {
+          const c = clampFloorPos(scratchVec.x, scratchVec.z, shelfSolid, true, 0.14, def.shelfCenter, partSolid);
           state.sphereX = c.x; state.sphereZ = c.z; state.sphereY = 0.85;
           state.holding = 'sphere';
         }
@@ -4137,31 +4873,27 @@
       const lb = 1 - db;
 
       // Held object follows player cleanly in front of camera
+      const def = getLevelDef(state.levelIndex);
+      const shelfSolidNow = def.hasShelf && !isShelfPhased(state);
+      const partSolidNow = def.hasPartition && !isPartitionPhased(state) ? def.partitionBox : null;
       if (mode === 'playing' && state.holding !== null && !lookDrag.dragId) {
         const carryDist = state.holding === 'chair' ? 1.48 : (state.holding === 'lamp' ? 1.18 : 1.05);
         const tx = player.x - Math.sin(player.yaw) * carryDist;
         const tz = player.z - Math.cos(player.yaw) * carryDist;
-        const shelfSolid = !isShelfPhased(state);
         if (state.holding === 'lamp') {
-          const c = clampFloorPos(tx, tz, shelfSolid, true, 0.16);
-          state.lampX = c.x;
-          state.lampZ = c.z;
+          const c = clampFloorPos(tx, tz, shelfSolidNow, true, 0.16, def.shelfCenter, partSolidNow);
+          state.lampX = c.x; state.lampZ = c.z;
           state.lampY = 0.88 + Math.sin(anim.clock * 3.2) * 0.02;
         } else if (state.holding === 'chair') {
-          if (!shelfSolid && distXZ(tx, tz, ROOM.shelfWellX, ROOM.shelfWellZ) <= 0.78) {
-            state.chairX = ROOM.shelfWellX;
-            state.chairZ = ROOM.shelfWellZ;
-            state.chairYaw = 0;
+          if (!shelfSolidNow && def.hasCage && distXZ(tx, tz, def.wellPos.x, def.wellPos.z) <= 0.78) {
+            state.chairX = def.wellPos.x; state.chairZ = def.wellPos.z; state.chairYaw = 0;
           } else {
-            const c = clampFloorPos(tx, tz, shelfSolid, false, 0.26);
-            state.chairX = c.x;
-            state.chairZ = c.z;
-            state.chairYaw = player.yaw + Math.PI;
+            const c = clampFloorPos(tx, tz, shelfSolidNow, false, 0.26, def.shelfCenter, partSolidNow);
+            state.chairX = c.x; state.chairZ = c.z; state.chairYaw = player.yaw + Math.PI;
           }
         } else if (state.holding === 'sphere') {
-          const c = clampFloorPos(tx, tz, shelfSolid, true, 0.12);
-          state.sphereX = c.x;
-          state.sphereZ = c.z;
+          const c = clampFloorPos(tx, tz, shelfSolidNow, true, 0.12, def.shelfCenter, partSolidNow);
+          state.sphereX = c.x; state.sphereZ = c.z;
           state.sphereY = 1.24 + Math.sin(anim.clock * 3.6) * 0.015;
         }
       }
@@ -4210,16 +4942,62 @@
       // Consistent Wood Phasing Visuals across ALL wooden objects in the room
       anim.deskPhase = THREE.MathUtils.damp(anim.deskPhase, isDeskPhased(state) ? 1 : 0, 7.5, dt);
       anim.shelfPhase = THREE.MathUtils.damp(anim.shelfPhase, isShelfPhased(state) ? 1 : 0, 7.5, dt);
+      anim.partPhase = THREE.MathUtils.damp(anim.partPhase, isPartitionPhased(state) ? 1 : 0, 7.5, dt);
       anim.chairPhase = THREE.MathUtils.damp(anim.chairPhase, isChairPhased(state) ? 1 : 0, 7.5, dt);
       anim.doorPhase = THREE.MathUtils.damp(anim.doorPhase, isDoorPhased(state) ? 1 : 0, 7.5, dt);
       applyPhaseVisual(deskPhaseMats, anim.deskPhase);
       applyPhaseVisual(shelfPhaseMats, anim.shelfPhase);
+      applyPhaseVisual(partPhaseMats, anim.partPhase);
       applyPhaseVisual(chairPhaseMats, anim.chairPhase);
       applyPhaseVisual(doorPhaseMats, anim.doorPhase);
 
-      // Well glow subtly illuminates when bookshelf phases open
-      const showWellGlow = anim.shelfPhase > 0.25 ? (state.keyRaised ? 0.55 : 0.28 + Math.sin(anim.clock * 2.8) * 0.08) : 0.0;
+      // Well glow subtly illuminates when bookshelf phases open (or immediately when no shelf)
+      const showWellGlow = def.hasCage && anim.shelfPhase > 0.25 ? (state.keyRaised ? 0.55 : 0.28 + Math.sin(anim.clock * 2.8) * 0.08) : 0.0;
       wellGlowMat.opacity = THREE.MathUtils.damp(wellGlowMat.opacity, showWellGlow, 6.0, dt);
+
+      // Sliding solid brass lid & door deadbolt driven by floor pressure plates
+      const lidNow = isLidOpen(state);
+      const latchNow = isDoorLatchOpen(state);
+      anim.lidOpen = THREE.MathUtils.damp(anim.lidOpen, lidNow ? 1 : 0, 7.0, dt);
+      anim.latchOpen = THREE.MathUtils.damp(anim.latchOpen, latchNow ? 1 : 0, 7.0, dt);
+      wellLid.position.x = anim.lidOpen * 0.48;
+      wellLid.position.y = anim.lidOpen * 0.05;
+      doorLatchBar.position.z = doorW / 2 + 0.14 + anim.latchOpen * 0.42;
+
+      // Plate press glow visuals + inlaid floor wire colors
+      if (def.plateLid) {
+        const pressed = isPlatePressed(state, def.plateLid);
+        plateLidSys.disc.position.y = pressed ? 0.008 : 0.018;
+        plateLidSys.discMat.color.setHex(pressed ? 0xffcb5c : 0x8c6334);
+        plateLidSys.discMat.emissive.setHex(pressed ? 0xffaa33 : 0x6b451c);
+        plateLidSys.discMat.emissiveIntensity = pressed ? 0.95 : 0.25;
+        plateLidSys.ringMat.opacity = pressed ? 0.72 : 0.22 + Math.sin(anim.clock * 3.0) * 0.08;
+        plateLidSys.wireMat.color.setHex(pressed ? 0xffcf6a : 0x7d5830);
+      }
+      if (def.plateDoor) {
+        const pressed = isPlatePressed(state, def.plateDoor);
+        plateDoorSys.disc.position.y = pressed ? 0.008 : 0.018;
+        plateDoorSys.discMat.color.setHex(pressed ? 0x78e6ff : 0x486284);
+        plateDoorSys.discMat.emissive.setHex(pressed ? 0x38c2ff : 0x223855);
+        plateDoorSys.discMat.emissiveIntensity = pressed ? 0.95 : 0.25;
+        plateDoorSys.ringMat.opacity = pressed ? 0.72 : 0.24 + Math.sin(anim.clock * 3.0) * 0.08;
+        plateDoorSys.wireMat.color.setHex(pressed ? 0x7be0ff : 0x446082);
+      }
+
+      // Onboarding hint ring pulse (Levels 1, 2, 5 only)
+      if (def.hintPos) {
+        const solvedHint =
+          (def.hintKind === 'lamp' && isShelfPhased(state)) ||
+          (def.hintKind === 'chair' && isChairOverWell(state)) ||
+          (def.hintKind === 'plate' && isDoorLatchOpen(state));
+        hintGroup.visible = !solvedHint && !state.doorOpen;
+        if (hintGroup.visible) {
+          hintRingOuter.scale.setScalar(1 + Math.sin(anim.clock * 3.2) * 0.06);
+          hintRingMat.opacity = 0.42 + Math.sin(anim.clock * 3.2) * 0.16;
+          hintBeacon.position.y = 0.36 + Math.sin(anim.clock * 2.6) * 0.08;
+          hintBeacon.rotation.y = anim.clock * 1.4;
+        }
+      }
 
       // Lamp pull chain spring
       anim.chainPull = THREE.MathUtils.damp(anim.chainPull, 0, 8.5, dt);
@@ -4228,7 +5006,7 @@
 
       // Bookshelf solid-bump shake feedback
       anim.shelfShake = THREE.MathUtils.damp(anim.shelfShake, 0, 9.0, dt);
-      shelfGroup.position.x = ROOM.shelfCenterX + Math.sin(anim.clock * 46) * anim.shelfShake * 0.018;
+      shelfGroup.position.x = def.shelfCenter.x + Math.sin(anim.clock * 46) * anim.shelfShake * 0.018;
 
       // Chair smooth transform + upward shimmer rings rising continuously from the velvet cushion!
       anim.chairX = THREE.MathUtils.damp(anim.chairX, state.chairX, 11.0, dt);
@@ -4252,23 +5030,28 @@
       }
 
       // Loose Brass Sphere (hovers gracefully above chair cushion updraft!)
-      const sphereHoverBob = state.sphereY > 0.5 && state.holding !== 'sphere' ? Math.sin(anim.clock * 2.1) * 0.035 : 0;
-      anim.sphereX = THREE.MathUtils.damp(anim.sphereX, state.sphereX, 11.0, dt);
-      anim.sphereZ = THREE.MathUtils.damp(anim.sphereZ, state.sphereZ, 11.0, dt);
-      anim.sphereY = THREE.MathUtils.damp(anim.sphereY, state.sphereY + sphereHoverBob, 8.5, dt);
-      sphereGroup.position.set(anim.sphereX, anim.sphereY, anim.sphereZ);
+      if (def.spherePos) {
+        const sphereHoverBob = state.sphereY > 0.5 && state.holding !== 'sphere' ? Math.sin(anim.clock * 2.1) * 0.035 : 0;
+        anim.sphereX = THREE.MathUtils.damp(anim.sphereX, state.sphereX, 11.0, dt);
+        anim.sphereZ = THREE.MathUtils.damp(anim.sphereZ, state.sphereZ, 11.0, dt);
+        anim.sphereY = THREE.MathUtils.damp(anim.sphereY, state.sphereY + sphereHoverBob, 8.5, dt);
+        sphereGroup.position.set(anim.sphereX, anim.sphereY, anim.sphereZ);
+      }
 
-      // Brass key inside well (rises smoothly up to hand height on chair updraft!)
-      const keyVisible = !state.hasKey;
+      // Brass key inside well (hidden behind solid bookshelf; rises smoothly when released!)
+      const wellZ = getWellWorldZ(def);
+      const shelfConcealsKey = def.hasShelf && anim.shelfPhase < 0.12;
+      const keyVisible = !state.hasKey && !shelfConcealsKey;
       keyGroup.visible = keyVisible;
-      const targetKeyY = state.keyRaised ? ROOM.keyFloatY + Math.sin(anim.clock * 2.2) * 0.03 : ROOM.keyRestY;
+      const keyBaseY = def.hasCage ? ROOM.keyRestY : 0.42;
+      const targetKeyY = state.keyRaised ? ROOM.keyFloatY + Math.sin(anim.clock * 2.2) * 0.03 : keyBaseY;
       anim.keyY = THREE.MathUtils.damp(anim.keyY, targetKeyY, 6.2, dt);
-      keyGroup.position.set(ROOM.shelfWellX, anim.keyY, ROOM.shelfWellZ - 0.14);
+      keyGroup.position.set(def.wellPos.x, anim.keyY, wellZ);
       keyGroup.rotation.y = state.keyRaised ? anim.clock * 0.8 : Math.sin(anim.clock * 0.8) * 0.04;
-      const exposed = keyVisible && anim.shelfPhase > 0.2;
-      keyLight.position.y = anim.keyY + 0.18;
-      keyLight.intensity = THREE.MathUtils.damp(keyLight.intensity, exposed ? (state.keyRaised ? 2.6 : 1.35) : 0, 5.0, dt);
-      keyMat.emissiveIntensity = exposed ? (state.keyRaised ? 0.58 : 0.34) : 0.05;
+      const exposed = keyVisible && (!def.hasShelf || anim.shelfPhase > 0.2);
+      keyLight.position.set(def.wellPos.x, anim.keyY + 0.18, wellZ + 0.06);
+      keyLight.intensity = THREE.MathUtils.damp(keyLight.intensity, exposed ? (state.keyRaised ? 2.8 : 1.35) : 0, 5.0, dt);
+      keyMat.emissiveIntensity = exposed ? (state.keyRaised ? 0.62 : 0.34) : 0.05;
 
       // Door opening animation
       anim.doorAngle = THREE.MathUtils.damp(anim.doorAngle, state.doorOpen ? -1.42 : 0, 2.8, dt);
@@ -4320,6 +5103,7 @@
 
       if (mode === 'playing') {
         state.elapsedSec += dt;
+        state.totalElapsedSec += dt;
 
         if (keys.has('KeyQ')) player.yaw += 1.65 * dt;
 
@@ -4335,13 +5119,13 @@
         const mLen = Math.hypot(moveF, moveR);
         if (mLen > 1) { moveF /= mLen; moveR /= mLen; }
 
-        if (mLen > 0.04 && !endingPending) {
+        if (mLen > 0.04 && !endingPending && !levelTransitionPending) {
           const speed = 2.65;
           scratchFwd.set(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
           scratchRight.set(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
           const rawX = player.x + (scratchFwd.x * moveF + scratchRight.x * moveR) * speed * dt;
           const rawZ = player.z + (scratchFwd.z * moveF + scratchRight.z * moveR) * speed * dt;
-          const nextPos = clampFloorPos(rawX, rawZ, !isShelfPhased(state), false, 0.24);
+          const nextPos = clampFloorPos(rawX, rawZ, shelfSolidNow, false, 0.24, def.shelfCenter, partSolidNow);
           const stepped = Math.hypot(nextPos.x - player.x, nextPos.z - player.z);
           player.x = nextPos.x;
           player.z = nextPos.z;
@@ -4350,6 +5134,25 @@
           if (player.walkDist - audio.lastStepDist > 0.72) {
             audio.lastStepDist = player.walkDist;
             audio.footstep();
+          }
+        }
+
+        if (levelTransitionPending) {
+          levelTransitionTimer -= dt;
+          player.x = THREE.MathUtils.damp(player.x, hw + 0.15, 1.5, dt);
+          player.z = THREE.MathUtils.damp(player.z, doorZ, 1.8, dt);
+          player.yaw = THREE.MathUtils.damp(player.yaw, -Math.PI / 2, 2.5, dt);
+          player.pitch = THREE.MathUtils.damp(player.pitch, 0.0, 2.5, dt);
+          if (levelTransitionTimer < 0.75) {
+            doorFade.style.opacity = String(Math.min(1, (0.75 - levelTransitionTimer) / 0.6));
+          }
+          if (levelTransitionTimer <= 0) {
+            const nextIdx = state.levelIndex + 1;
+            loadLevel(nextIdx, true);
+            mode = 'playing';
+            syncBodyAttributes();
+            const nd = getLevelDef(nextIdx);
+            say({ id: `lv_intro_${nd.id}`, speaker: 'Narrator', text: nd.intro });
           }
         }
 
@@ -4419,11 +5222,16 @@
       else frameId = requestAnimationFrame(tick);
     }
 
-    // Check ?autostart=1 for instant play/testing
-    if (new URLSearchParams(window.location.search).get('autostart') === '1') {
+    // Check ?autostart=1 and optional ?level=1..10 for instant play/testing
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramLevel = Number(urlParams.get('level') || 0);
+    const startIdx = paramLevel >= 1 && paramLevel <= LEVELS.length ? paramLevel - 1 : 0;
+    loadLevel(startIdx, false);
+    if (urlParams.get('autostart') === '1') {
       mode = 'playing';
       syncBodyAttributes();
-      sayFrom(LINES.intro);
+      const def = getLevelDef(startIdx);
+      say({ id: `lv_intro_${def.id}`, speaker: 'Narrator', text: def.intro });
     } else {
       syncBodyAttributes();
     }
