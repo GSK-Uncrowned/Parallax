@@ -1,0 +1,6 @@
+{
+  "name": "PARALLAX",
+  "description": "A cinematic, surreal first-person puzzle room with dry humour. In the dark, heavy things become weightless.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
